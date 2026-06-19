@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="movie-center-page">
+  <main class="form-card movie-panel">
+    <p class="movie-kicker">Movie Form</p>
+    <h1 class="form-title"><%= title %></h1>
+
+    <form action="<%= movie ? '/update/' + movie.id : '/movie/save' %>" method="POST" enctype="multipart/form-data">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Movie Title</label>
+          <input class="form-input" type="text" name="title" placeholder="Enter movie title" value="<%= movie ? movie.title : '' %>" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Genre</label>
+          <select class="form-select" name="genre" required>
+            <option value="">Select genre</option>
+            <% genres.forEach(genre => { %>
+              <option value="<%= genre %>" <%= movie && movie.genre === genre ? 'selected' : '' %>><%= genre %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Release Year</label>
+          <input class="form-input" type="number" name="releaseYear" placeholder="2026" value="<%= movie ? movie.releaseYear : '' %>" required>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Rating</label>
+          <input class="form-input" type="number" name="rating" placeholder="0 to 10" min="0" max="10" step="0.1" value="<%= movie ? movie.rating : '' %>">
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label">Movie Image</label>
+          <input class="form-input" type="file" name="image" accept="image/*" <%= movie ? '' : 'required' %>>
+          <% if(movie && movie.image){ %>
+            <img src="/uploads/<%= movie.image %>" class="current-image" alt="Current Movie Image">
+          <% } %>
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" name="description" placeholder="Write short movie note"><%= movie ? movie.description : '' %></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="movie-btn"><%= movie ? 'Update Movie' : 'Add Movie' %></button>
+        <a href="/movies" class="movie-btn dark">Back</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

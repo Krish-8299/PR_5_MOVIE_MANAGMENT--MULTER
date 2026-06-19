@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie List</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="movie-page">
+  <main class="movie-container">
+    <header class="page-header">
+      <div>
+        <p class="movie-kicker">All Movies</p>
+        <h1 class="page-title">Movie Collection</h1>
+        <p class="page-subtitle">View, edit and manage uploaded movie records.</p>
+      </div>
+      <div class="top-actions">
+        <a href="/" class="movie-btn dark">Home</a>
+        <a href="/movie/add" class="movie-btn">Add Movie</a>
+      </div>
+    </header>
+
+    <% if(movies.length > 0){ %>
+      <section class="movies-grid">
+        <% movies.forEach(movie => { %>
+          <article class="movie-card">
+            <div class="poster-box">
+              <% if(movie.image){ %>
+                <img src="/uploads/<%= movie.image %>" alt="<%= movie.title %>">
+              <% } else { %>
+                <div class="poster-empty"><%= movie.title.charAt(0).toUpperCase() %></div>
+              <% } %>
+            </div>
+            <div class="movie-card-body">
+              <h2 class="movie-name"><%= movie.title %></h2>
+              <p class="movie-meta"><%= movie.genre %> • <%= movie.releaseYear %></p>
+              <div class="rating-pill">⭐ <%= movie.rating || 0 %>/10</div>
+              <div class="card-actions">
+                <a href="/movie/<%= movie.id %>" class="movie-btn dark">View</a>
+                <a href="/edit/<%= movie.id %>" class="movie-btn dark">Edit</a>
+                <a href="/delete/<%= movie.id %>" class="movie-btn danger" onclick="return confirm('Delete this movie?')">Delete</a>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } else { %>
+      <section class="empty-box movie-panel">
+        <h2>No Movies Added</h2>
+        <p>Your movie collection is empty right now.</p>
+        <a href="/movie/add" class="movie-btn">Add First Movie</a>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

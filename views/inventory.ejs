@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= movie.title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="movie-center-page">
+  <main class="movie-container">
+    <section class="detail-card movie-panel">
+      <div class="detail-poster">
+        <% if(movie.image){ %>
+          <img src="/uploads/<%= movie.image %>" alt="<%= movie.title %>">
+        <% } else { %>
+          <div class="poster-empty"><%= movie.title.charAt(0).toUpperCase() %></div>
+        <% } %>
+      </div>
+
+      <div class="detail-content">
+        <p class="movie-kicker">Movie Details</p>
+        <h1 class="detail-title"><%= movie.title %></h1>
+
+        <div class="detail-row">
+          <div class="detail-label">Genre</div>
+          <div class="detail-value"><%= movie.genre %></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Year</div>
+          <div class="detail-value"><%= movie.releaseYear %></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Rating</div>
+          <div class="detail-value">⭐ <%= movie.rating || 0 %>/10</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">About</div>
+          <div class="detail-value"><%= movie.description || 'No description added.' %></div>
+        </div>
+
+        <div class="detail-actions">
+          <a href="/edit/<%= movie.id %>" class="movie-btn">Update Movie</a>
+          <a href="/movies" class="movie-btn dark">Movie List</a>
+          <a href="/" class="movie-btn dark">Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
